@@ -104,6 +104,9 @@ return require("packer").startup(function(use)
 	-- Autotag
 	use("windwp/nvim-ts-autotag")
 
+	-- Virtual text
+	use("rachartier/tiny-inline-diagnostic.nvim")
+
 	-- Tự động sync nếu lần đầu cài packer
 	if packer_bootstrap then
 		require("packer").sync()

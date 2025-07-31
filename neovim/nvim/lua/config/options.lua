@@ -104,7 +104,7 @@ vim.api.nvim_create_autocmd("WinClosed", {
 })
 
 vim.diagnostic.config({
-	virtual_text = true, -- Hiện text trong dòng
+	--virtual_text = true, -- Hiện text trong dòng
 	signs = {
 		text = {
 			[vim.diagnostic.severity.ERROR] = "",

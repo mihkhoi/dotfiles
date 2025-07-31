@@ -37,11 +37,11 @@ keymap("n", "<leader>dl", ":DapClearBreakpoint<CR>", opts)
 keymap("n", "<leader>dp", ":DapPause<CR>", opts)
 
 -- Noice
-keymap("n", "<leader>h", ":NoiceHistory<CR>", opts)
+keymap("n", "<leader>h", ":NoiceHistory<CR>", opts) -- Xem lich su thong bao
 
 -- Terminal mode: dùng <Esc> để thoát insert mode (về normal mode)
 keymap("t", "<Esc>", "<C-\\><C-n>", opts)
 
 -- Compile and run code
-keymap("n", "<C-M-n>", ":CompileAndRunCodeOut<CR>", opts)
-keymap("n", "<C-M-m>", ":CompileAndRunCodeIn<CR>", opts)
+keymap("n", "<A-1>", ":CompileAndRunCodeOut<CR>", opts)
+keymap("n", "<A-2>", ":CompileAndRunCodeIn<CR>", opts)

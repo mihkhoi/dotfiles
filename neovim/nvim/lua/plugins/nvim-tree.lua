@@ -20,8 +20,8 @@ require("nvim-tree").setup({
 	view = {
 		centralize_selection = false,
 		cursorline = true,
-		debounce_delay = 15,
-		width = 30,
+		debounce_delay = 7,
+		width = 27,
 		side = "left",
 		preserve_window_proportions = false,
 		number = false,
@@ -232,3 +232,6 @@ require("nvim-tree").setup({
 		},
 	},
 })
+
+-- Load plugin dependencies (nếu cần)
+vim.cmd([[packadd nvim-web-devicons]])
