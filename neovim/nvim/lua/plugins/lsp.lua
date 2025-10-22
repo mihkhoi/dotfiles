@@ -25,7 +25,7 @@ end
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 local lspconfig = require("lspconfig")
-local servers = { "lua_ls", "ts_ls", "cssls", "html" } -- bỏ jdtls
+local servers = { "lua_ls", "ts_ls", "cssls", "html", "clangd" } -- bỏ jdtls
 
 for _, server in ipairs(servers) do
 	lspconfig[server].setup({

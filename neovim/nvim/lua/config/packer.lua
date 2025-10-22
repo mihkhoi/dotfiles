@@ -107,6 +107,9 @@ return require("packer").startup(function(use)
 	-- Virtual text
 	use("rachartier/tiny-inline-diagnostic.nvim")
 
+	-- Flutter
+	use("akinsho/flutter-tools.nvim")
+
 	-- Tự động sync nếu lần đầu cài packer
 	if packer_bootstrap then
 		require("packer").sync()

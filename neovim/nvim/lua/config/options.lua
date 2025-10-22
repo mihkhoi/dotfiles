@@ -29,11 +29,15 @@ vim.o.synmaxcol = 200
 vim.o.lazyredraw = false
 
 -- Font (GVim / GUI only)
+vim.g.have_nerd_font = true
 vim.o.termguicolors = true
 vim.o.guifont = "JetBrainsMono Nerd Font:13"
 
 -- Sign column
 vim.wo.signcolumn = "number"
+
+-- vsplit
+vim.o.splitright = true
 
 -- Cursor
 vim.o.cursorline = true

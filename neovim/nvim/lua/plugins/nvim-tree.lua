@@ -77,7 +77,7 @@ require("nvim-tree").setup({
 				default = "󰈚",
 				symlink = "",
 				folder = {
-					default = "",
+					default = "",
 					empty = "",
 					empty_open = "",
 					open = "",
@@ -235,3 +235,15 @@ require("nvim-tree").setup({
 
 -- Load plugin dependencies (nếu cần)
 vim.cmd([[packadd nvim-web-devicons]])
+
+-- Load plugin dependencies (nếu cần)
+vim.cmd([[packadd nvim-web-devicons]])
+
+require("nvim-web-devicons").set_icon({
+	css = {
+		icon = "", -- nf-dev-css3 (ổn định trong NF v2.3.3)
+		color = "#2965f1",
+		cterm_color = "75",
+		name = "Css",
+	},
+})
