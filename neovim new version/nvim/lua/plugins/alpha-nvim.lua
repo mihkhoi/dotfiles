@@ -5,13 +5,12 @@ end
 
 local dashboard = require("alpha.themes.dashboard")
 
-vim.api.nvim_create_user_command("OpenDefaultProject", function()
-	local project_dir = vim.env.NVIM_PROJECT_DIR
-	if project_dir and vim.fn.isdirectory(project_dir) == 1 then
-		vim.cmd("cd " .. vim.fn.fnameescape(project_dir))
+vim.api.nvim_create_user_command("OpenThesisProject", function()
+	if vim.fn.isdirectory("D:/Code/datn") == 1 then
+		vim.cmd("cd D:/Code/datn")
 	end
 	vim.cmd("Telescope find_files")
-end, { desc = "Open default project directory" })
+end, { desc = "Open graduation thesis project" })
 
 dashboard.section.header.val = {
 	[[                               __                ]],
@@ -25,7 +24,7 @@ dashboard.section.header.val = {
 dashboard.section.buttons.val = {
 	dashboard.button("f", "  Find file", "<cmd>Telescope find_files<CR>"),
 	dashboard.button("e", "  New file", "<cmd>ene <BAR> startinsert<CR>"),
-	dashboard.button("p", "  Open Project", "<cmd>OpenDefaultProject<CR>"),
+	dashboard.button("p", "  Đồ án tốt nghiệp (datn)", "<cmd>OpenThesisProject<CR>"),
 	dashboard.button("s", "  Restore Session", "<cmd>lua require('persistence').load()<CR>"),
 	dashboard.button("r", "  Recently used files", "<cmd>Telescope oldfiles<CR>"),
 	dashboard.button("t", "  Find text", "<cmd>Telescope live_grep<CR>"),

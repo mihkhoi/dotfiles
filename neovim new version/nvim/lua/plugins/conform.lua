@@ -20,6 +20,14 @@ conform.setup({
 		python = { "ruff_organize_imports", "ruff_format" },
 	},
 	formatters = {
+		stylua = {
+			prepend_args = {
+				"--indent-type",
+				"Spaces",
+				"--indent-width",
+				"4",
+			},
+		},
 		clang_format = {
 			prepend_args = {
 				"--style=file:" .. format_dir .. "/.clang-format",

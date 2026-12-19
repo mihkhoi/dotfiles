@@ -20,6 +20,7 @@ end
 opt.mouse = "a"
 opt.tabstop = 4
 opt.shiftwidth = 4
+opt.softtabstop = -1
 opt.expandtab = true
 opt.ignorecase = true
 opt.smartcase = true
@@ -84,6 +85,30 @@ api.nvim_create_autocmd("FileType", {
 	group = core_group,
 	callback = function()
 		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+	end,
+})
+
+-- Đồng bộ khoảng cách gõ code với formatter theo từng ngôn ngữ
+-- (dart format cố định 2 space; yaml chuẩn 2 space; scss giữ 4 space khớp Prettier/CSS)
+api.nvim_create_autocmd("FileType", {
+	group = core_group,
+	pattern = { "dart", "yaml" },
+	callback = function()
+		vim.opt_local.tabstop = 2
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.softtabstop = 2
+		vim.opt_local.expandtab = true
+	end,
+})
+
+api.nvim_create_autocmd("FileType", {
+	group = core_group,
+	pattern = { "scss" },
+	callback = function()
+		vim.opt_local.tabstop = 4
+		vim.opt_local.shiftwidth = 4
+		vim.opt_local.softtabstop = 4
+		vim.opt_local.expandtab = true
 	end,
 })
 

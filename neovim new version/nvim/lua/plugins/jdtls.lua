@@ -83,6 +83,11 @@ local function start_jdtls()
 				maven = {
 					downloadSources = true,
 				},
+				format = {
+					enabled = true,
+					insertSpaces = true,
+					tabSize = 4,
+				},
 				signatureHelp = { enabled = true },
 				contentProvider = { preferred = "fernflower" },
 				completion = {
