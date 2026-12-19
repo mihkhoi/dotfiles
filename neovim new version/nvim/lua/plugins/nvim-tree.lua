@@ -1,0 +1,93 @@
+require("nvim-tree").setup({
+	auto_reload_on_write = true,
+	disable_netrw = true,
+	hijack_cursor = true,
+	hijack_netrw = true,
+	prefer_startup_root = true,
+	sync_root_with_cwd = true,
+	reload_on_bufenter = false,
+	respect_buf_cwd = true,
+	select_prompts = true,
+	sort = {
+		sorter = "name",
+		folders_first = true,
+	},
+	view = {
+		cursorline = true,
+		debounce_delay = 50,
+		width = 27,
+		side = "left",
+		signcolumn = "yes",
+	},
+	renderer = {
+		add_trailing = true,
+		group_empty = true,
+		highlight_git = true,
+		full_name = true,
+		indent_width = 2,
+		indent_markers = {
+			enable = true,
+			inline_arrows = true,
+		},
+		icons = {
+			glyphs = {
+				default = "󰈚",
+				symlink = "",
+				folder = {
+					default = "",
+					empty = "",
+					empty_open = "",
+					open = "",
+					symlink = "",
+					symlink_open = "",
+					arrow_open = "",
+					arrow_closed = "",
+				},
+				git = {
+					unstaged = "✗",
+					staged = "✓",
+					unmerged = "",
+					renamed = "➜",
+					untracked = "★",
+					deleted = "",
+					ignored = "◌",
+				},
+			},
+		},
+	},
+	update_focused_file = {
+		enable = true,
+		update_root = true,
+	},
+	diagnostics = {
+		enable = true,
+		show_on_dirs = true,
+		show_on_open_dirs = true,
+		icons = {
+			hint = "💡",
+			info = "",
+			warning = "",
+			error = "",
+		},
+	},
+	filters = {
+		git_ignored = true,
+		dotfiles = false,
+	},
+	filesystem_watchers = {
+		enable = true,
+		debounce_delay = 50,
+		ignore_dirs = { "node_modules", ".git", "target", "build", ".dart_tool", ".gradle", "dist", "__pycache__" },
+	},
+	git = {
+		enable = true,
+		show_on_dirs = true,
+		show_on_open_dirs = true,
+		timeout = 1000,
+	},
+	modified = {
+		enable = true,
+		show_on_dirs = true,
+		show_on_open_dirs = true,
+	},
+})
