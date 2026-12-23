@@ -27,11 +27,65 @@ map("v", "<M-k>", ":m '<-2<CR>gv=gv", "Move Selection Up")
 map("v", "//", [[y/\V<C-R>=escape(@",'/\')<CR><CR>]], "Search Selected Text")
 map("n", "<Esc>", "<cmd>noh<CR>", "Clear Search Highlight")
 
+-- Đóng tab buffer hiện tại không làm sập cửa sổ split (như NvimTree):
+-- lùi về tab gần nhất bên trái (hoặc tab kế tiếp nếu đang ở tab đầu), hết tab thì tạo [No Name]
+local function close_current_buffer()
+    local cur = vim.api.nvim_get_current_buf()
+    if not vim.bo[cur].buflisted or vim.bo[cur].buftype == "quickfix" then
+        return
+    end
+    if vim.bo[cur].buftype == "terminal" then
+        vim.notify("Dùng exit hoặc :bd! để đóng buffer terminal", vim.log.levels.WARN)
+        return
+    end
+    if vim.bo[cur].modified then
+        vim.notify(
+            "Buffer có thay đổi chưa lưu (:w để lưu hoặc :bd! để đóng bắt buộc)",
+            vim.log.levels.WARN
+        )
+        return
+    end
+
+    local listed = {}
+    local cur_idx
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted and vim.bo[buf].buftype ~= "quickfix" then
+            listed[#listed + 1] = buf
+            if buf == cur then
+                cur_idx = #listed
+            end
+        end
+    end
+
+    -- Đã ở sẵn 1 tab [No Name] trống duy nhất thì giữ nguyên
+    if #listed == 1 and vim.api.nvim_buf_get_name(cur) == "" then
+        local lines = vim.api.nvim_buf_get_lines(cur, 0, 2, false)
+        if #lines <= 1 and (lines[1] or "") == "" then
+            return
+        end
+    end
+
+    local target = (cur_idx and listed[cur_idx - 1]) or (cur_idx and listed[cur_idx + 1])
+    if not target then
+        target = vim.api.nvim_create_buf(true, false)
+    end
+
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+        if vim.api.nvim_win_get_buf(win) == cur then
+            vim.api.nvim_win_set_buf(win, target)
+        end
+    end
+
+    if vim.api.nvim_buf_is_valid(cur) then
+        pcall(vim.api.nvim_buf_delete, cur, { force = false })
+    end
+end
+
 -- Buffer & Redo (kèm quản lý tab buffer kiểu NvChad)
-map("n", "<S-w>", "<cmd>bd<CR>", "Close Buffer")
+map("n", "<S-w>", close_current_buffer, "Close Buffer")
 map("n", "<S-Tab>", "<cmd>bn<CR>", "Next Buffer")
 map("n", "<S-u>", "<cmd>redo<CR>", "Redo")
-map("n", "<leader>bd", "<cmd>bd<CR>", "Close Buffer")
+map("n", "<leader>bd", close_current_buffer, "Close Buffer")
 map("n", "<leader>bn", "<cmd>bn<CR>", "Next Buffer")
 map("n", "<leader>bp", "<cmd>bp<CR>", "Prev Buffer")
 map("n", "<leader>bo", "<cmd>%bd|e#|bd#<CR>", "Close Other Buffers")
