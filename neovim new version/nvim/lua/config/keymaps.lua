@@ -1,5 +1,5 @@
 local function map(mode, lhs, rhs, desc)
-	vim.keymap.set(mode, lhs, rhs, { noremap = true, silent = true, desc = desc })
+    vim.keymap.set(mode, lhs, rhs, { noremap = true, silent = true, desc = desc })
 end
 
 -- Ngăn phím Space dịch con trỏ trước khi nhận <leader>
@@ -36,11 +36,8 @@ map("n", "<leader>bn", "<cmd>bn<CR>", "Next Buffer")
 map("n", "<leader>bp", "<cmd>bp<CR>", "Prev Buffer")
 map("n", "<leader>bo", "<cmd>%bd|e#|bd#<CR>", "Close Other Buffers")
 for i = 1, 9 do
-	map("n", "<leader>" .. i, "<cmd>LualineBuffersJump " .. i .. "<CR>", "Jump to Buffer " .. i)
+    map("n", "<leader>" .. i, "<cmd>LualineBuffersJump " .. i .. "<CR>", "Jump to Buffer " .. i)
 end
-
--- Cây thư mục
-map("n", "<C-n>", "<cmd>NvimTreeToggle<CR>", "Toggle NvimTree")
 
 -- LSP
 map("n", "<leader>rr", "<cmd>LspRestart<CR>", "LSP Restart")

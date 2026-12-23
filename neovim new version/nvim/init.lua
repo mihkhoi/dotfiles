@@ -1,6 +1,6 @@
 -- Bật Lua bytecode cache của Neovim để khởi động & nạp plugin nhanh hơn
 if vim.loader then
-	vim.loader.enable()
+    vim.loader.enable()
 end
 
 -- Đặt <leader> là phím Space trước khi nạp keymaps và lazy.nvim
