@@ -82,9 +82,13 @@ local function start_jdtls()
         },
         settings = {
             java = {
+                autobuild = { enabled = true },
                 configuration = {
-                    updateBuildConfiguration = "interactive",
+                    updateBuildConfiguration = "automatic",
                     runtimes = detect_java_runtimes(),
+                },
+                import = {
+                    maven = { enabled = true },
                 },
                 maven = {
                     downloadSources = false,
@@ -121,6 +125,22 @@ local function start_jdtls()
             vim.keymap.set("v", "<leader>jm", function()
                 jdtls.extract_method(true)
             end, vim.tbl_extend("force", opts, { desc = "Java Extract Method" }))
+            vim.keymap.set(
+                "n",
+                "<leader>ju",
+                jdtls.update_project_config,
+                vim.tbl_extend("force", opts, { desc = "Java Reload Maven/Gradle Config" })
+            )
+            vim.keymap.set("n", "<leader>jr", function()
+                for _, client in ipairs(vim.lsp.get_clients({ name = "jdtls" })) do
+                    client:stop(true)
+                end
+                vim.defer_fn(function()
+                    vim.fn.delete(workspace_dir, "rf")
+                    start_jdtls()
+                    vim.notify("Đã xóa cache JDTLS và nạp lại project Java!", vim.log.levels.INFO)
+                end, 400)
+            end, vim.tbl_extend("force", opts, { desc = "Java Clean JDTLS Cache & Restart" }))
         end,
     })
 end

@@ -41,7 +41,15 @@ require("lualine").setup({
         lualine_a = { "mode" },
         lualine_b = {
             "branch",
-            { "diff", source = gitsigns_diff },
+            {
+                "diff",
+                source = gitsigns_diff,
+                symbols = {
+                    added = " ",
+                    modified = " ",
+                    removed = " ",
+                },
+            },
         },
         lualine_c = {
             { "filename", path = 1 },
