@@ -40,7 +40,17 @@ require("lualine").setup({
     sections = {
         lualine_a = { "mode" },
         lualine_b = {
-            "branch",
+            {
+                "branch",
+                separator = "",
+                padding = { left = 1, right = 0 },
+                fmt = function(str)
+                    if str == "" then
+                        return ""
+                    end
+                    return str .. "⚡"
+                end,
+            },
             {
                 "diff",
                 source = gitsigns_diff,
@@ -55,17 +65,6 @@ require("lualine").setup({
             { "filename", path = 1 },
         },
         lualine_x = {
-            {
-                "encoding",
-                color = { fg = "#bcc4de" },
-                separator = "",
-                padding = { left = 1, right = 0 },
-            },
-            {
-                "fileformat",
-                color = { fg = "#bcc4de" },
-                padding = { left = 1, right = 1 },
-            },
             { "filetype" },
             {
                 "diagnostics",
@@ -105,6 +104,17 @@ require("lualine").setup({
                         vim.cmd("Trouble diagnostics toggle")
                     end
                 end,
+            },
+            {
+                "encoding",
+                color = { fg = "#bcc4de" },
+                separator = "",
+                padding = { left = 1, right = 0 },
+            },
+            {
+                "fileformat",
+                color = { fg = "#bcc4de" },
+                padding = { left = 1, right = 1 },
             },
         },
         lualine_y = { "progress" },
